@@ -1,0 +1,22 @@
+{
+  "mappings": [
+    {
+      "request": { "method": "POST", "url": "/a/charges" },
+      "response": {
+        "status": 200,
+        "fixedDelayMilliseconds": 120,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "id": "a-{{randomValue length=12 type='ALPHANUMERIC'}}", "status": "succeeded" },
+        "transformers": ["response-template"]
+      }
+    },
+    {
+      "request": { "method": "GET", "urlPattern": "/a/charges/by-key/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "id": "a-reconciled", "status": "succeeded" }
+      }
+    }
+  ]
+}

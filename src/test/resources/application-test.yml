@@ -1,0 +1,31 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+  datasource:
+    url: jdbc:h2:mem:payments;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+payments:
+  outbox-poll-ms: 3600000
+  reconcile-every-ms: 3600000
+  reconcile-after: PT0S
+psp:
+  providers:
+    - { name: provider-a, base-url: "http://unused", priority: 1, api-key: x, webhook-secret: secret-a }
+    - { name: provider-b, base-url: "http://unused", priority: 2, api-key: x, webhook-secret: secret-b }
+resilience4j:
+  circuitbreaker:
+    configs:
+      psp:
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        wait-duration-in-open-state: 1h
+management:
+  tracing:
+    sampling:
+      probability: 0.0
+logging:
+  structured:
+    format:
+      console: ""
